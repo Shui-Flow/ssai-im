@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ssai.im — 演示与临时项目空间</title>
+  <meta name="description" content="ssai.im 海外静态演示与临时项目托管空间">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0ea5e9;
+      --accent-soft: rgba(14, 165, 233, 0.12);
+      --ok: #10b981;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --border: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.14);
+        --ok: #34d399;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    main {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(24px, 5vw, 40px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ok);
+      background: color-mix(in srgb, var(--ok) 12%, transparent);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+    h1 {
+      margin: 18px 0 8px;
+      font-size: clamp(26px, 4vw, 34px);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      min-height: 56px;
+      transition: border-color 150ms ease, transform 150ms ease;
+    }
+    .card:hover, .card:focus-visible {
+      border-color: var(--accent);
+      outline: none;
+      transform: translateY(-1px);
+    }
+    .card strong {
+      display: block;
+      font-size: 15px;
+    }
+    .card span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .arrow {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+      background: var(--accent-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover, .card:focus-visible { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge"><span class="dot" aria-hidden="true"></span>ssai.im 已上线</div>
+    <h1>演示与临时项目空间</h1>
+    <p>用于托管海外可访问的静态原型、产品演示和临时展示页。新增项目只需把构建文件放入仓库的 <code>demos/&lt;项目名&gt;/</code> 目录并推送。</p>
+
+    <section class="grid" aria-label="演示列表">
+      <a class="card" href="./demos/hello/">
+        <div>
+          <strong>示例演示页（Hello Demo）</strong>
+          <span>路径：/demos/hello/ · 验证多目录静态部署模板</span>
+        </div>
+        <div class="arrow">打开 →</div>
+      </a>
+    </section>
+
+    <footer>
+      <span>托管：GitHub Pages（HTTPS）</span>
+      <span>域名：ssai.im</span>
+    </footer>
+  </main>
+</body>
+</html>
